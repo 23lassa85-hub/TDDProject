@@ -11,11 +11,26 @@ namespace TDDProject
         }
         public double Average()
         {
-            return 0;
+            double sum = 0;
+            for (int i = 0; i < Count; i++)
+                sum += Values[i];
+            return sum / Count;
         }
         public double StdDev()
         {
-            return 0;
+            double avg = Average();
+            double sum = 0;
+            for (int i = 0; i < Count; i++)
+                sum += (Values[i] - avg) * (Values[i] - avg);
+            return Sqrt(sum / Count);
+        }
+        static double Sqrt(double x)
+        {
+            if (x <= 0) return 0;
+            double r = x;
+            for (int i = 0; i < 100; i++)
+                r = (r + x / r) / 2;
+            return r;
         }
     }
 }
